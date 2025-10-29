@@ -216,6 +216,10 @@ class IOSDriver(
             focused = element.hasFocus,
             selected = element.selected,
             checked = checked,
+            checkable = null,
+            focusable = null,
+            password = null,
+            longClickable = null,
         )
     }
 

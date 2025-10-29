@@ -45,7 +45,13 @@ class AndroidWebViewHierarchyClient(dadb: Dadb): Closeable {
                 }
             }
             if (newNodes.isEmpty()) return baseHierarchy
-            return TreeNode(children = listOf(baseHierarchy) + newNodes)
+            return TreeNode(
+                children = listOf(baseHierarchy) + newNodes,
+                checkable = null,
+                focusable = null,
+                password = null,
+                longClickable = null
+            )
         }
 
         private fun UiElement.mergeWith(base: UiElement): Boolean {

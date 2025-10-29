@@ -361,7 +361,11 @@ class AndroidDriver(
             enabled = enabled,
             focused = focused,
             checked = checked,
-            selected = selected
+            selected = selected,
+            checkable = checkable,
+            focusable = focusable,
+            password = password,
+            longClickable = longClickable
         )
     }
 
@@ -1059,6 +1063,51 @@ class AndroidDriver(
                 attributesBuilder["class"] = node.getAttribute("class")
             }
 
+            if (node.hasAttribute("checkable")) {
+                attributesBuilder["checkable"] = node.getAttribute("checkable")
+            }
+
+            if (node.hasAttribute("focusable")) {
+                attributesBuilder["focusable"] = node.getAttribute("focusable")
+            }
+
+            if (node.hasAttribute("password")) {
+                attributesBuilder["password"] = node.getAttribute("password")
+            }
+
+            if (node.hasAttribute("long-clickable")) {
+                attributesBuilder["long-clickable"] = node.getAttribute("long-clickable")
+            }
+
+            // Extract additional accessibility attributes
+            if (node.hasAttribute("package")) {
+                attributesBuilder["package"] = node.getAttribute("package")
+            }
+
+            if (node.hasAttribute("index")) {
+                attributesBuilder["index"] = node.getAttribute("index")
+            }
+
+            if (node.hasAttribute("displayed")) {
+                attributesBuilder["displayed"] = node.getAttribute("displayed")
+            }
+
+            if (node.hasAttribute("important-for-accessibility")) {
+                attributesBuilder["important-for-accessibility"] = node.getAttribute("important-for-accessibility")
+            }
+
+            if (node.hasAttribute("visible-to-user")) {
+                attributesBuilder["visible-to-user"] = node.getAttribute("visible-to-user")
+            }
+
+            if (node.hasAttribute("screen-reader-focusable")) {
+                attributesBuilder["screen-reader-focusable"] = node.getAttribute("screen-reader-focusable")
+            }
+
+            if (node.hasAttribute("role")) {
+                attributesBuilder["role"] = node.getAttribute("role")
+            }
+
             attributesBuilder
         } else {
             emptyMap()
@@ -1078,6 +1127,10 @@ class AndroidDriver(
             focused = node.getBoolean("focused"),
             checked = node.getBoolean("checked"),
             selected = node.getBoolean("selected"),
+            checkable = node.getBoolean("checkable"),
+            focusable = node.getBoolean("focusable"),
+            password = node.getBoolean("password"),
+            longClickable = node.getBoolean("long-clickable"),
         )
     }
 

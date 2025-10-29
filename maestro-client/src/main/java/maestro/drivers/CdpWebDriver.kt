@@ -281,7 +281,14 @@ class CdpWebDriver(
 
         val children = domRepresentation["children"] as List<Map<String, Any>>
 
-        return TreeNode(attributes = attributes, children = children.map { parseDomAsTreeNodes(it) })
+        return TreeNode(
+            attributes = attributes, 
+            children = children.map { parseDomAsTreeNodes(it) },
+            checkable = null,
+            focusable = null,
+            password = null,
+            longClickable = null
+        )
     }
 
     private fun detectWindowChange() {

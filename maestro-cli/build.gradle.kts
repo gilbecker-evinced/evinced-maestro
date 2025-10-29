@@ -156,6 +156,9 @@ dependencies {
     implementation(project(":maestro-ios"))
     implementation(project(":maestro-ios-driver"))
     implementation(project(":maestro-studio:server"))
+    
+    // Evinced a11y-validator-java module
+    implementation(files("${rootDir}/a11y-validator-java/desktop/build/libs/a11y-validator-java-desktop-debug.jar"))
     implementation(libs.posthog)
     implementation(libs.dadb)
     implementation(libs.picocli)

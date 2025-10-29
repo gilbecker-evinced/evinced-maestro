@@ -123,7 +123,11 @@ fun TreeNode.filterOutOfBounds(width: Int, height: Int): TreeNode? {
         enabled = enabled,
         focused = focused,
         checked = checked,
-        selected = selected
+        selected = selected,
+        checkable = checkable,
+        focusable = focusable,
+        password = password,
+        longClickable = longClickable
     )
 }
 

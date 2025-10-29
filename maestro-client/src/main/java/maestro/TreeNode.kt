@@ -27,6 +27,10 @@ data class TreeNode(
     val focused: Boolean? = null,
     val checked: Boolean? = null,
     val selected: Boolean? = null,
+    val checkable: Boolean? = null,
+    val focusable: Boolean? = null,
+    val password: Boolean? = null,
+    val longClickable: Boolean? = null,
 ) {
 
     fun aggregate(): List<TreeNode> {

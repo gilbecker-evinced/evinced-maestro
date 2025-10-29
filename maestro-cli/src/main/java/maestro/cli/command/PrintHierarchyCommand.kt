@@ -196,6 +196,10 @@ class PrintHierarchyCommand : Runnable {
         if (node.focused == true) attributesList.add("focused=true")
         if (node.checked == true) attributesList.add("checked=true")
         if (node.selected == true) attributesList.add("selected=true")
+        if (node.checkable == true) attributesList.add("checkable=true")
+        if (node.focusable == true) attributesList.add("focusable=true")
+        if (node.password == true) attributesList.add("password=true")
+        if (node.longClickable == true) attributesList.add("longClickable=true")
         
         // Join all attributes with "; "
         val attributesString = attributesList.joinToString("; ")
@@ -227,6 +231,10 @@ class PrintHierarchyCommand : Runnable {
             enabled = if(tree.enabled == true) true else null,
             focused = if(tree.focused == true) true else null,
             selected = if(tree.selected == true) true else null,
+            checkable = if(tree.checkable == true) true else null,
+            focusable = if(tree.focusable == true) true else null,
+            password = if(tree.password == true) true else null,
+            longClickable = if(tree.longClickable == true) true else null,
         )
     }
 }

@@ -1,0 +1,35 @@
+[package]
+edition = "2021"
+name = "a11y-validator-java"
+publish = false
+rust-version = "1.88"
+version = "3.0.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+bindings-common = { git = "https://github.com/GetEvinced/mobile-a11y-validator.git", tag = "1.32.0" }
+bounded-static = { version = "0.4", features = ["derive"] }
+catch_panic = "1.0.0"
+cfg-if = "0.1.10"
+jni = "0.19.0"
+serde = "1.0"
+serde_json = "1.0"
+derive_builder = "0.12.0"
+semver = "1.0"
+tracing-subscriber = { version = "0.3.19", features = [
+    "env-filter",
+], optional = true }
+tracing-core = { version = "0.1.33", optional = true }
+
+[patch.crates-io]
+jni = { git = "https://github.com/jni-rs/jni-rs.git", tag = "v0.19.0" }
+leptonica-sys = { git = "https://github.com/GetEvinced/tesseract-vendored", tag = "1.0.5" }
+tesseract-sys = { git = "https://github.com/GetEvinced/tesseract-vendored", tag = "1.0.5" }
+
+[features]
+default = ["tracing-max-level-off"]
+analytics = ["bindings-common/analytics"]
+tracing-max-level-off = ["bindings-common/tracing-max-level-off"]
+logging = ["bindings-common/logging", "tracing-subscriber", "tracing-core"]
